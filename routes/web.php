@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PracticeInboxController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +14,5 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PracticeInboxController::class, 'index'])->name('practice.index');
+Route::post('/practice/{scenario}', [PracticeInboxController::class, 'answer'])->name('practice.answer');
