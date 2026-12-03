@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PracticeInboxController;
+use App\Http\Controllers\PracticeDraftController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,3 +17,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PracticeInboxController::class, 'index'])->name('practice.index');
 Route::post('/practice/{scenario}', [PracticeInboxController::class, 'answer'])->name('practice.answer');
+Route::get('/practice/review/draft', [PracticeDraftController::class, 'index'])->name('practice.review');
+Route::post('/practice/review/draft', [PracticeDraftController::class, 'generate'])->name('practice.generate');
+Route::post('/practice/review/{draft}/approve', [PracticeDraftController::class, 'approve'])->name('practice.approve');

@@ -30,6 +30,9 @@
         <h1>Practice inbox</h1>
         <p>Review each fictional message and decide whether you would report it or mark it safe.</p>
         <p class="progress">{{ count($answers) }} of {{ count($scenarios) }} reviewed</p>
+        @if ($canReview)
+            <p><a href="{{ route('practice.review') }}">Review a generated exercise</a></p>
+        @endif
         @error('decision')
             <p class="error" role="alert">{{ $message }}</p>
         @enderror

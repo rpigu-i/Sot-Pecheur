@@ -29,14 +29,16 @@ class PracticeInboxController extends Controller
     public function index(Request $request)
     {
         return view('practice.inbox', [
-            'scenarios' => self::SCENARIOS,
+            'scenarios' => self::SCENARIOS + $request->session()->get('practice.approved', []),
             'answers' => $request->session()->get('practice.answers', []),
+            'canReview' => PracticeDraftController::available($request),
         ]);
     }
 
     public function answer(Request $request, string $scenario)
     {
-        abort_unless(isset(self::SCENARIOS[$scenario]), 404);
+        $scenarios = self::SCENARIOS + $request->session()->get('practice.approved', []);
+        abort_unless(isset($scenarios[$scenario]), 404);
 
         $validated = $request->validate([
             'decision' => ['required', 'string', Rule::in(['report', 'safe'])],
